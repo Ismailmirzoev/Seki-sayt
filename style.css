@@ -1,8 +1,7 @@
-/* --- БАЗОВЫЕ НАСТРОЙКИ (Защита от поломок на мобильных) --- */
 * {
     margin: 0;
     padding: 0;
-    box-sizing: border-box; /* Внутренние отступы не ломают ширину блоков */
+    box-sizing: border-box; 
 }
 
 body {
@@ -11,16 +10,80 @@ body {
     color: #333;
     background-color: #f9f9f9;
 }
+/* Делаем сетку шире */
+.services-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; /* Четко 4 в ряд */
+    gap: 30px !important; /* Увеличили расстояние между ними, чтобы они смотрелись просторнее */
+    margin-top: 40px !important;
+    max-width: 1400px !important; /* Разрешаем блоку быть шире стандартного */
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: 100% !important;
+}
 
-/* Ограничивающий контейнер, центрирует сайт и создает безопасные отступы по бокам */
+/* Настраиваем сами карточки, чтобы они стали шире и глубже */
+.services-grid .service-card {
+    padding: 40px 25px !important; /* Добавили отступов внутри, чтобы карточки стали крупнее */
+    background: #fff;
+    border-radius: 12px; /* Чуть сильнее скруглили углы для современного вида */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06); /* Сделали тень мягче и объемнее */
+    text-align: center;
+    border-top: 4px solid #8c6239; /* Сделали верхнюю полоску чуть заметнее */
+    box-sizing: border-box !important;
+    transition: transform 0.3s ease !important; /* Добавим плавный эффект при наведении */
+}
+
+/* Красивый эффект: при наведении мышки карточка плавно приподнимается */
+.services-grid .service-card:hover {
+    transform: translateY(-5px) !important;
+}
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ
+   ========================================================================== */
+
+@media screen and (max-width: 1200px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* На ноутбуках — 2 ряда по 2 карточки */
+        gap: 20px !important;
+    }
+}
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%; /* Растягиваем страницу на всю высоту экрана */
+}
+
+body {
+    display: flex;
+    flex-direction: column; /* Выстраиваем шапку, контент и подвал вертикально */
+}
+/* Находим главный контентный блок на страницах */
+main, .services, section {
+    flex: 1 0 auto; /* Разрешаем контенту растягиваться и заполнять пустоту */
+}
+.footer {
+    flex-shrink: 0; /* Запрещаем футеру сжиматься или искажаться */
+    background: #0b2545; /* Твой цвет подвала */
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+@media screen and (max-width: 650px) {
+    .services-grid {
+        grid-template-columns: 1fr !important; /* На телефонах — одна под другой */
+    }
+}
+
 .container {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px; /* Безопасный отступ для телефонов, чтобы текст не лип к экрану */
+    padding: 0 20px; /
 }
 
-/* Общие стили заголовков и кнопок */
 .section-title {
     text-align: center;
     margin-bottom: 40px;
@@ -30,7 +93,7 @@ body {
 
 .btn {
     display: inline-block;
-    background-color: #8c6239; /* Благородный шекинский кирпично-золотой оттенок */
+    background-color: #8c6239; 
     color: #fff;
     padding: 12px 30px;
     text-decoration: none;
@@ -47,7 +110,7 @@ body {
 
 
 .header {
-    background-color: #0b2545; /* Глубокий синий исполнительный цвет */
+    background-color: #0b2545; 
     color: #fff;
     padding: 20px 0;
     position: sticky;
@@ -55,12 +118,30 @@ body {
     z-index: 1000;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+/* Центрируем строго эти 3 карточки руководства */
+.behberlik-row {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important; /* Сдвигает карточки в центр */
+    align-items: flex-start !important;
+    flex-wrap: wrap !important;        /* Чтобы красиво переносились на телефонах */
+    gap: 30px !important;              /* Отступы между ними */
+    margin: 40px auto 0 auto !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+}
 .tour-card .tour-img {
     width: 100% !important;
-    height: 220px !important;     /* Точная фиксированная высота */
-    max-height: 220px !important; /* Запрещаем картинке быть выше */
-    object-fit: cover !important; /* Обрезает лишнее, чтобы фотка не сжималась уродливо */
+    height: 220px !important;    
+    max-height: 220px !important; 
+    object-fit: cover !important; 
     display: block !important;
+}
+#a4 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
 }
 .header-container {
     display: flex;
@@ -77,12 +158,10 @@ body {
 }
 
 .nav a:hover, .nav a.active {
-    color: #eeaf61; /* Золотистый акцент */
+    color: #eeaf61; 
 }
 
-/* --- ГЛАВНЫЙ БАННЕР (Hero) --- */
 .hero {
-    /* Фоновое изображение заменено на подходящий градиент, имитирующий горы и небо Шеки */
     background: linear-gradient(rgba(11, 37, 69, 0.8), rgba(140, 98, 57, 0.6)), 
                 url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
     color: #fff;
@@ -102,15 +181,13 @@ body {
     margin-left: auto;
     margin-right: auto;
 }
-
-/* --- УСЛУГИ (Grid-сетка) --- */
 .services {
     padding: 60px 0;
 }
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Авто-колонки: подстраиваются под экран */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
     gap: 20px;
 }
 
@@ -132,7 +209,6 @@ body {
     color: #0b2545;
 }
 
-/* --- ФОРМА ОБРАЩЕНИЯ --- */
 .appeal-section {
     background-color: #f0f4f8;
     padding: 60px 0;
@@ -165,7 +241,6 @@ body {
     font-size: 1rem;
 }
 
-/* --- ПОДВАЛ (Footer) --- */
 .footer {
     background-color: #0b2545;
     color: #a0aec0;
@@ -179,23 +254,19 @@ body {
 }
 
 
-/* ==========================================================================
-   МЕДИА-ЗАПРОСЫ (Адаптация под мобильные телефоны)
-   ========================================================================== */
 
 @media (max-width: 768px) {
-    /* Перестраиваем шапку в колонку (логотип сверху, меню снизу) */
+    
     .header-container {
         flex-direction: column;
         gap: 15px;
     }
 
     .nav a {
-        margin: 0 10px; /* Уменьшаем боковые отступы у ссылок */
+        margin: 0 10px; 
         font-size: 0.95rem;
     }
 
-    /* Уменьшаем размеры шрифтов в баннере, чтобы текст не переносился некрасиво */
     .hero h1 {
         font-size: 1.8rem;
     }
@@ -204,7 +275,6 @@ body {
         font-size: 1rem;
     }
 
-    /* Уменьшаем гигантские padding-отступы секций, освобождая место для контента */
     .hero {
         padding: 60px 0;
     }
@@ -213,19 +283,16 @@ body {
         padding: 40px 0;
     }
 
-    /* Форма на телефоне получает чуть меньший внутренний отступ */
     .form-container {
         padding: 20px;
     }
 }
-/* --- СТИЛИ ДЛЯ НОВЫХ БЛОКОВ ГЛАВНОЙ СТРАНИЦЫ --- */
 
-/* Блок статистики */
 .stats-section {
     background-color: #0b2545;
     color: #fff;
     padding: 40px 0;
-    margin-top: -30px; /* Слегка налезает на баннер для красивого эффекта */
+    margin-top: -30px;
     position: relative;
     z-index: 5;
     border-radius: 8px;
@@ -241,7 +308,7 @@ body {
 
 .stat-card h3 {
     font-size: 2.5rem;
-    color: #eeaf61; /* Золотой акцент для цифр */
+    color: #eeaf61; 
     margin-bottom: 5px;
 }
 
@@ -252,13 +319,13 @@ body {
     letter-spacing: 1px;
 }
 
-/* Иконки для услуг */
+
 .service-icon {
     font-size: 2.5rem;
     margin-bottom: 15px;
 }
 
-/* Блок туризма */
+
 .tourism-section {
     padding: 60px 0;
     background-color: #fff;
@@ -288,11 +355,9 @@ body {
     margin-bottom: 10px;
     font-size: 1.3rem;
 }
-
-/* Адаптивность для новых блоков под телефоны */
 @media (max-width: 768px) {
     .stats-section {
-        margin-top: 0; /* На телефонах убираем наложение, чтобы не ломать структуру */
+        margin-top: 0; 
         border-radius: 0;
     }
     
@@ -301,6 +366,6 @@ body {
     }
     
     .tourism-grid {
-        grid-template-columns: 1fr; /* На смартфонах карточки туризма строго в один ряд */
+        grid-template-columns: 1fr; 
     }
 }
