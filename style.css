@@ -3,7 +3,57 @@
     padding: 0;
     box-sizing: border-box; 
 }
+html {
+    scroll-behavior: smooth;
+}
+.nav-link {
+            text-decoration: none !important;
+            position: relative !important;
+            transition: color 0.3s ease !important;
+        }
+        
+        .nav-link::after {
+            content: '' !important;
+            position: absolute !important;
+            width: 100% !important;
+            height: 2px !important;
+            bottom: -5px !important;
+            left: 0 !important;
+            background-color: #e67e22 !important; 
+            transform: scaleX(0) !important;
+            transform-origin: bottom right !important;
+            transition: transform 0.3s ease-out !important;
+        }
+        .nav-link:hover::after {
+            transform: scaleX(1) !important;
+            transform-origin: bottom left !important;
+        }
+        .nav-link-white:hover {
+            color: #e67e22 !important;
+        }
+body {
+            overflow-x: hidden; 
+        }
+        
+        .page-wrapper {
+            position: relative;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(100px); /* Смещение вправо */
+            transition: transform 0.5s ease-out, opacity 0.5s ease-out;
+        }
 
+        /* Класс, который сделает страницу видимой при загрузке */
+        .page-wrapper.page-active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Класс для красивого уезда влево при уходе со страницы */
+        .page-wrapper.page-exit {
+            opacity: 0;
+            transform: translateX(-100px); /* Уезжает влево */
+        }
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
@@ -76,7 +126,67 @@ main, .services, section {
         grid-template-columns: 1fr !important; /* На телефонах — одна под другой */
     }
 }
+/* Круглые фотографии для выдающихся личностей */
+.profile-img {
+    width: 120px !important;
+    height: 120px !important;
+    border-radius: 50% !important; /* Делает фото круглым */
+    object-fit: cover !important;  /* Защищает картинку от сжатия и растягивания */
+    margin-bottom: 15px !important;
+    border: 3px solid #8c6239 !important; /* Красивый коричневый ободок */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
 
+/* Красивые прямоугольные изображения для еды */
+.food-img {
+    width: 100% !important;
+    height: 160px !important;
+    border-radius: 8px !important; /* Немного скругляем углы у фото */
+    object-fit: cover !important;
+    margin-bottom: 15px !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Центрирование содержимого карточек */
+.text-center {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+#h3 {
+    display: flex;
+    justify-content: center;
+}
+.food-img {
+    width: 100% !important;
+    height: 180px !important; /* Фиксированная высота для всех фото */
+    border-radius: 8px !important;
+    object-fit: cover !important; /* Обрезает края, сохраняя пропорции, чтобы фото не искажалось */
+    margin-bottom: 15px !important;
+}
+/* Выравнивание картинок в блоке кухни */
+.services-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: stretch; /* Растягивает карточки по одной высоте */
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Заставляет карточку занимать всю высоту */
+}
+
+.food-img {
+    width: 100% !important;
+    height: 200px !important;     /* Жесткая фиксированная высота для всех фото */
+    object-fit: cover !important;  /* Обрезает лишнее по бокам, не растягивая и не сжимая еду */
+    border-radius: 8px !important; /* Красивые скругленные углы */
+    margin-bottom: 15px !important;
+}
 .container {
     width: 100%;
     max-width: 1200px;
